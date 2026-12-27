@@ -21,3 +21,9 @@ SUAS NOTAS
 
 ATUALIZAR
 Envie os arquivos novos por cima dos antigos. Depois feche o app por completo e abra duas vezes.
+
+TROCAR O ÍCONE DE QUEM JÁ INSTALOU
+1. No app, faça o backup: menu > Exportar.
+2. Envie os arquivos novos ao GitHub e espere alguns minutos.
+3. Remova o app do celular, SEM apagar os dados do site.
+4. Abra o endereço no Chrome, atualize a página e instale de novo.

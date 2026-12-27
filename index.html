@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9edf3">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="icone-apple.png">
+<link rel="icon" href="icone-v2-192.png">
+<link rel="apple-touch-icon" href="icone-v2-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ORDĒM">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -208,6 +208,16 @@ claude-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr
 @keyframes pulsa{to{background:var(--soft)}}
 .row.drop-in{animation:cresce .5s ease-in-out infinite alternate}
 @keyframes cresce{to{scale:1.04}}
+/* o branco precisa de contorno para aparecer; na pasta, o desenho fica preto nos dois temas */
+.pick button[data-v="#ffffff"]:not([aria-pressed="true"]){border:1px solid var(--mute)}
+.dot[style*="#ffffff"]{box-shadow:0 0 0 1px var(--mute)}
+/* ícones das pastas e do menu: só o desenho */
+.fic{background:none;box-shadow:none;border:0;border-radius:0;width:32px;height:32px}
+.fic .ic{width:21px;height:21px}
+.pick[data-n="icon"] button{box-shadow:none;border:2px solid transparent;display:grid;place-items:center}
+.pick[data-n="icon"] button[aria-pressed="true"]{border-color:var(--ink);box-shadow:none}
+.pick[data-n="icon"] .ic{width:23px;height:23px}
+.fic .ic.anon,.pick[data-n="icon"] .ic.anon{width:32px;height:32px}
 @media(prefers-reduced-motion:reduce){.slot,.row.drop-in{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -239,8 +249,8 @@ claude-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const COLORS=["#2547c9","#0f766e","#3f7d20","#a16207","#c2410c","#be123c","#86198f","#475569"];
-const ICONS=["📁","📚","💼","🏠","💡","🎨","🎵","✈️","💰","🧪","❤️","⭐"];
+const COLORS=["#2547c9","#0f766e","#3f7d20","#a16207","#c2410c","#be123c","#86198f","#475569","#ffffff"];
+const ICONS=["📁","📚","💼","🏠","💡","🎨","🎵","✈️","💰","🧪","❤️","⭐","🕵️"];
 const sv=d=>`<svg class="ic" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 /* a pasta continua guardando o mesmo código; só o desenho mudou */
 const FI=Object.fromEntries([
@@ -255,8 +265,11 @@ const FI=Object.fromEntries([
  '<circle cx="10" cy="10" r="7.500"/><path d="M12.500 7.500c-.5-.8-1.400-1-2.500-1-1.400 0-2.300.7-2.300 1.700 0 2.300 4.800 1.200 4.800 3.600 0 1-1 1.700-2.500 1.700-1.200 0-2.200-.4-2.700-1.200M10 5v10"/>',
  '<path d="M8 3h4M8.500 3v5L4 15.500a1 1 0 0 0 .9 1.500h10.200a1 1 0 0 0 .9-1.500L11.500 8V3M6.500 12h7"/>',
  '<path d="M10 16.500 4 10.800A3.700 3.700 0 0 1 10 6.500a3.700 3.700 0 0 1 6 4.300z"/>',
- '<path d="m10 2.800 2.2 4.600 5 .7-3.6 3.500.9 5-4.5-2.400-4.500 2.400.9-5-3.6-3.500 5-.7z"/>'
+ '<path d="m10 2.800 2.2 4.600 5 .7-3.6 3.500.9 5-4.5-2.400-4.500 2.400.9-5-3.6-3.500 5-.7z"/>',
+ '<g transform="translate(-2.7 .9) scale(.0165)" fill="currentColor" stroke="none"><path d="M768 48 208 912H1330Z" fill="none" stroke="currentColor" stroke-width="70" stroke-linejoin="round"/><path d="M610 394 953 411 977 564H1045L1020 615H517L492 564H558Z"/><circle cx="641" cy="743" r="95"/><circle cx="897" cy="743" r="95"/><path d="M725 735Q769 726 815 735" fill="none" stroke="currentColor" stroke-width="32"/></g>'
 ].map((d,i)=>[ICONS[i],sv(d)]));
+/* o anônimo tem mais detalhes, então vai um pouco maior */
+FI["🕵️"]=FI["🕵️"].replace('class="ic"','class="ic anon"');
 const UI={notas:sv('<path d="M5 2.500h10a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM7 7h6M7 10h6M7 13h4"/>'),
  star:FI["⭐"], arq:sv('<path d="M3 4h14v4H3zM4 8v8.500h12V8M8 11h4"/>'), lixo:sv('<path d="M3.500 5.500h13M8 5.500v-2h4v2M5 5.500l1 11.500h8l1-11.500M8.500 9v5M11.500 9v5"/>'),
  pin:sv('<path d="M7 3h6l-.8 5 2.800 3H5l2.800-3zM10 11v6.500"/>'), lock:sv('<rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.500a3 3 0 0 1 6 0V9"/>'),
@@ -402,10 +415,10 @@ const navRow=(k,label,icon,count)=>`<div class="row ${view.k===k?"on":""}" data-
 function folderRows(p,depth,seen){
  return kids(p).map(f=>{
   if(seen.has(f.id))return "";seen.add(f.id);
-  const sub=kids(f.id).length, shut=closed.has(f.id), c=okColor(f.color), t=tree(f.id);
+  const sub=kids(f.id).length, shut=closed.has(f.id), t=tree(f.id);
   return `<div class="row ${view.k==="folder"&&view.id===f.id?"on":""}" data-drop="folder" data-id="${esc(f.id)}" style="margin-left:${Math.min(depth,8)*12}px">
   <button class="tw" data-a="fold" data-id="${esc(f.id)}" aria-label="Expandir ou recolher" ${sub?"":'style="visibility:hidden"'}>${shut?"▸":"▾"}</button>
-  <button class="nav" data-a="view" data-k="folder" data-id="${esc(f.id)}"><span class="fic" style="background:${c}33;border-bottom:3px solid ${c}">${FI[f.icon]||FI["📁"]}</span><span class="nm">${esc(f.name)}</span><span class="ct">${live().filter(([,n])=>t.has(n.folder)).length}</span></button>
+  <button class="nav" data-a="view" data-k="folder" data-id="${esc(f.id)}"><span class="fic">${FI[f.icon]||FI["📁"]}</span><span class="nm">${esc(f.name)}</span><span class="ct">${live().filter(([,n])=>t.has(n.folder)).length}</span></button>
   <button class="mini" data-a="editfolder" data-id="${esc(f.id)}" aria-label="Editar pasta">⋯</button><span class="grip" data-drag="folder" data-id="${esc(f.id)}" aria-label="Arrastar pasta">⠿</span></div>`+(shut?"":folderRows(f.id,depth+1,seen));
  }).join("");
 }
@@ -500,9 +513,9 @@ function folderDialog(id){
  const f=folder(id), banned=f?tree(id):new Set(), parent=f?f.parent:view.k==="folder"?view.id:null;
  const o=dialog(f?"Editar pasta":"Nova pasta",`<input id="dn" placeholder="Nome" required maxlength="80" value="${esc(f?.name)}">
  <label>Dentro de <select id="dp"><option value="">Raiz</option>${meta.folders.filter(x=>!banned.has(x.id)).map(x=>`<option value="${esc(x.id)}" ${x.id===parent?"selected":""}>${esc(path(x.id))}</option>`).join("")}</select></label>
- ${pick("color",COLORS,f?.color||COLORS[0],true)}${pick("icon",ICONS,f?.icon||ICONS[0])}${f?'<button type="button" class="bd dg" id="del">Excluir pasta</button>':""}`,"Salvar",o=>{
+ ${pick("icon",ICONS,f?.icon||ICONS[0])}${f?'<button type="button" class="bd dg" id="del">Excluir pasta</button>':""}`,"Salvar",o=>{
   const name=o.querySelector("#dn").value.trim();if(!name)return false;
-  const data={name,parent:o.querySelector("#dp").value||null,color:picked(o,"color"),icon:picked(o,"icon")};
+  const data={name,parent:o.querySelector("#dp").value||null,color:f?.color||COLORS[0],icon:picked(o,"icon")};
   if(f)Object.assign(folder(id),data);else meta.folders.push({id:uid(),ord:Date.now(),...data});
   closed.delete(data.parent);save("meta",100);renderAll();
  });
