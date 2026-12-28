@@ -21,6 +21,8 @@
 --up:6px 6px 14px var(--lo),-6px -6px 14px var(--hi);--up-s:3px 3px 7px var(--lo),-3px -3px 7px var(--hi);--in:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi)}
 :root.escuro{--desk:#232830;--rail:#232830;--sheet:#232830;--ink:#e4e9f2;--mute:#9da8bb;--line:#333a46;--accent:#93a9ff;--on:#141a33;--soft:#2a303a;--danger:#ff8f85;--hi:#2e343f;--lo:#161a20;color-scheme:dark}
 *{box-sizing:border-box}
+/* sem o destaque azul que o navegador do celular pinta no toque */
+*{-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{background:var(--desk);color:var(--ink);font:15px/1.45 var(--fu);overflow:hidden}
 button,input,select{font:inherit;color:inherit}
