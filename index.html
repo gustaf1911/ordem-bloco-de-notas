@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SmQIROd+Wq8dl58UccMoPQiwmQLG5BEZtubVFE2T0Yo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-u7qgAjayH/SP2JUvp5R9c+l+2AgE1Ex2qxOIRYWk2/M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9edf3">
@@ -1052,7 +1052,12 @@ async function doExport(){
 
 /* o app sempre abre no tema claro; o escuro é uma escolha de cada visita */
 const isDark=()=>document.documentElement.classList.contains("escuro");
-function paintTheme(){const d=isDark();$("#theme").innerHTML=d?UI.sol+" <span>Claro</span>":UI.lua+" <span>Escuro</span>";$("#theme").setAttribute("aria-label",d?"Usar tema claro":"Usar tema escuro")}
+function paintTheme(){const d=isDark();
+ /* a barra do celular (horário, wi-fi, bateria) acompanha a cor do tema */
+ let m=document.querySelector('meta[name="theme-color"]');
+ if(!m){m=document.createElement("meta");m.name="theme-color";document.head.append(m)}
+ m.content=d?"#232830":"#e9edf3";
+ $("#theme").innerHTML=d?UI.sol+" <span>Claro</span>":UI.lua+" <span>Escuro</span>";$("#theme").setAttribute("aria-label",d?"Usar tema claro":"Usar tema escuro")}
 paintTheme();
 /* capa de entrada: some sozinha ou ao toque */
 function fecharCapa(){const c=$("#capa");if(!c)return;c.classList.add("sai");setTimeout(()=>c.remove(),550)}
