@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-u7qgAjayH/SP2JUvp5R9c+l+2AgE1Ex2qxOIRYWk2/M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZhK8tjrXszAY2GJqgZW0CFDpWSCEYj8wDqhCkcpd23E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9edf3">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icone-v5-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bloco de notas">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}#rail::after{content:"versão 28/12 01:32";display:block;text-align:center;font-size:11px;opacity:.55;padding:18px 0 4px}</style>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}#rail::after{content:"versão 28/12 16:23";display:block;text-align:center;font-size:11px;opacity:.55;padding:18px 0 4px}</style>
 <title>Bloco de notas</title>
 <link rel="stylesheet" href="fontes.css">
 <style>
@@ -227,6 +227,27 @@ claude-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr
 /* a lista e a folha ocupam a tela inteira */
 #app #main{max-width:none;align-self:stretch;padding:8px}
 #app.edit .page{max-width:none}
+#body{display:flow-root}#body ul,#body ol{display:flow-root}
+#body img[data-img]{cursor:pointer;-webkit-user-drag:none}
+#body img[data-al="left"]{float:left;margin:4px 14px 8px 0}
+#body img[data-al="right"]{float:right;margin:4px 0 8px 14px}
+#body img[data-al="center"]{margin-inline:auto}
+#imgui .quadro{position:fixed;z-index:20;border:2px solid var(--chk);border-radius:14px;touch-action:none;cursor:move}
+#imgui .alca{position:absolute;right:-14px;bottom:-14px;width:30px;height:30px;border-radius:50%;background:var(--chk);box-shadow:0 0 0 3px var(--desk);cursor:nwse-resize}
+#imgui .quadro[data-al="right"] .alca{right:auto;left:-14px;cursor:nesw-resize}
+#imgui .linha-destino{position:fixed;z-index:21;height:4px;border-radius:4px;background:var(--chk);pointer-events:none}
+#imgui .barra{position:fixed;z-index:22;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:calc(100% - 16px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px;border-radius:18px;background:var(--desk);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+#imgui .barra>div{display:flex;gap:8px;align-items:center}
+#imgui button{min-width:42px;min-height:40px;box-shadow:var(--up-s)}
+#imgui button[aria-pressed="true"]{box-shadow:var(--in)}
+#imgui output{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+:root{--chk:#111}:root.escuro{--chk:#fff}
+#body ul[data-check]{list-style:none;padding-left:0}
+#body ul[data-check] li{position:relative;padding-left:34px;min-height:1.65em}
+#body ul[data-check] li::before{content:"";position:absolute;left:1px;top:.2em;width:1.3em;height:1.3em;box-sizing:border-box;border:2px solid var(--chk);border-radius:6px;cursor:pointer}
+/* cumprido: o quadrado afunda, como os botões selecionados */
+#body ul[data-check] li[data-ok]::before{border:0;box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi)}
+#body ul[data-check] li[data-ok]::after{content:"";position:absolute;left:calc(1px + .47em);top:.45em;width:.36em;height:.66em;box-sizing:border-box;border:solid var(--chk);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none}
 #body [style*="Times New Roman"]{font-family:"Times New Roman",Tinos,serif!important}
 #body [style*="Georgia"]{font-family:Georgia,Gelasio,serif!important}
 </style>
@@ -304,7 +325,7 @@ if(P)P.addHook("afterSanitizeAttributes",n=>{
  if(n.tagName==="A"&&n.hasAttribute("href")){n.setAttribute("target","_blank");n.setAttribute("rel","noopener")}
 });
 const textOf=h=>new DOMParser().parseFromString(String(h||"").replace(/<\/(p|div|li|h2|h3|blockquote)>|<br\s*\/?>/gi,"$& "),"text/html").body.textContent;
-const clean=h=>P?P.sanitize(String(h||""),{ALLOWED_TAGS:["p","div","br","h2","h3","ul","ol","li","b","strong","i","em","u","s","blockquote","a","span","img"],ALLOWED_ATTR:["data-img","data-s","data-bd","data-bc","data-bw","href","data-note","style","target","rel"]}):esc(textOf(h));
+const clean=h=>P?P.sanitize(String(h||""),{ALLOWED_TAGS:["p","div","br","h2","h3","ul","ol","li","b","strong","i","em","u","s","blockquote","a","span","img"],ALLOWED_ATTR:["data-img","data-s","data-w","data-al","data-bd","data-bc","data-bw","href","data-note","style","target","rel"]}):esc(textOf(h));
 
 /* ---------- persistência ---------- */
 const LS="bloco-de-notas";
@@ -467,7 +488,7 @@ function renderEditor(){
  E.innerHTML=`<div class="bar"><button class="only-m" data-a="back">‹ Voltar</button><span class="sp"></span>${top}</div>
  ${n.trash?"":`<div class="bar panel" id="p-fmt" ${panel==="fmt"?"":"hidden"}><button data-a="sub" data-s="estilo" id="b-estilo" aria-label="Estilo do parágrafo" ${dis}>Parágrafo ▾</button><button data-a="sub" data-s="fonte" id="b-fonte" aria-label="Fonte" ${dis}>Fonte ▾</button>
  <button data-a="tam" data-v="-1" aria-label="Diminuir letras" title="Diminuir letras" ${dis}>A−</button><button data-a="tam" data-v="1" aria-label="Aumentar letras" title="Aumentar letras" ${dis}>A+</button>
- ${btn("bold","<b>N</b>","Negrito")}${btn("italic","<i>I</i>","Itálico")}${btn("underline","<u>S</u>","Sublinhado")}${btn("insertUnorderedList","• Lista","Lista com marcadores")}${btn("insertOrderedList","1. Lista","Lista numerada")}${btn("justifyLeft",'<svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M2 9h9M2 14h12"/></svg>',"Alinhar à esquerda")}${btn("justifyCenter",'<svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M5 9h8M3 14h12"/></svg>',"Centralizar")}${btn("justifyRight",'<svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M7 9h9M4 14h12"/></svg>',"Alinhar à direita")}${btn("justifyFull",'<svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14"/></svg>',"Justificar")}<button data-a="sub" data-s="cor" aria-label="Cores do texto" title="Cores" ${dis}>${I.pal}<span id="swatch" class="dot"></span></button><button data-a="sub" data-s="borda" aria-label="Bordas" title="Bordas" ${dis}>${I.bd}</button><button data-a="img" aria-label="Enviar imagem" title="Enviar imagem" ${dis}>${I.img}</button>
+ ${btn("bold","<b>N</b>","Negrito")}${btn("italic","<i>I</i>","Itálico")}${btn("underline","<u>S</u>","Sublinhado")}${btn("insertUnorderedList","• Lista","Lista com marcadores")}${btn("insertOrderedList","1. Lista","Lista numerada")}${btn("justifyLeft",'<svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M2 9h9M2 14h12"/></svg>',"Alinhar à esquerda")}${btn("justifyCenter",'<svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M5 9h8M3 14h12"/></svg>',"Centralizar")}${btn("justifyRight",'<svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M7 9h9M4 14h12"/></svg>',"Alinhar à direita")}${btn("justifyFull",'<svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14"/></svg>',"Justificar")}<button data-a="sub" data-s="cor" aria-label="Cores do texto" title="Cores" ${dis}>${I.pal}<span id="swatch" class="dot"></span></button><button data-a="sub" data-s="borda" aria-label="Bordas" title="Bordas" ${dis}>${I.bd}</button><button data-a="img" aria-label="Enviar imagem" title="Enviar imagem" ${dis}>${I.img}</button><button data-a="check" aria-label="Lista de desafios" title="Lista de desafios (marcar cumpridos)" ${dis}>${sv('<path d="M4.5 3h11A1.5 1.5 0 0 1 17 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15.500v-11A1.5 1.5 0 0 1 4.5 3zM6.5 10.200l2.500 2.500 4.500-5.200"/>')}</button>
  <div id="sub" hidden></div></div>
  <div class="panel" id="p-opt" ${panel==="opt"?"":"hidden"}>
  <div class="meta">${act}<button data-a="link" ${dis}>${UI.link} Vincular nota</button></div>
@@ -621,6 +642,7 @@ const A={
   if(n.priv)return dialog("Remover a privacidade?","<p>Essa nota vai abrir sem pedir senha.</p>","Remover",()=>set(false));
   meta.pin?set(true):newPinDialog(()=>set(true));
  },
+ check:()=>toggleChecks(),
  export:()=>meta.pin&&[...notes.values()].some(n=>n.priv)?askPin(doExport):doExport(),
  import:()=>ready&&$("#file").click()
 };
@@ -630,7 +652,7 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b);
 });
 /* os botões de formatação não podem tirar a seleção do texto */
-document.addEventListener("mousedown",e=>{if(e.target.closest("[data-cmd],[data-a=link],[data-a=panel],[data-a=sub],[data-a=estilo],[data-a=fonte],[data-a=cor],[data-a=borda],[data-a=bcor],[data-a=bw],[data-a=tam],[data-a=img]"))e.preventDefault()});
+document.addEventListener("mousedown",e=>{if(e.target.closest("[data-cmd],[data-a=link],[data-a=panel],[data-a=sub],[data-a=estilo],[data-a=fonte],[data-a=cor],[data-a=borda],[data-a=bcor],[data-a=bw],[data-a=tam],[data-a=img],[data-a=check]"))e.preventDefault()});
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-cmd]");if(!b||b.disabled)return;
  restoreRange();document.execCommand("styleWithCSS",false,b.dataset.cmd.startsWith("justify"));
@@ -791,6 +813,9 @@ function updateBar(){
  $("#b-estilo").textContent=STYLES.find(x=>x[0]===tag)[1]+" ▾";
  $("#b-fonte").textContent=(font===FONTN[0]?"Fonte":font[1])+" ▾";$("#b-fonte").style.fontFamily=font===FONTN[0]?"":pilha(font[0]);
  $("#swatch").style.background=inkVar(ink);
+ const emCheck=!!checkLi(bodyRange()?.startContainer)||!!bodyRange()?.startContainer.closest?.("ul[data-check]");
+ $("#p-fmt [data-a=check]").setAttribute("aria-pressed",emCheck);
+ if(emCheck)$('#p-fmt [data-cmd="insertUnorderedList"]').setAttribute("aria-pressed",false);
  const now={estilo:tag,fonte:font[0],cor:ink[0],borda:bd,bcor:bcolor,bw:bwidth};
  document.querySelectorAll("#sub [data-a]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===now[x.dataset.a]));
  document.querySelectorAll("[data-a=sub]").forEach(x=>x.setAttribute("aria-expanded",x.dataset.s===sub));
@@ -836,6 +861,147 @@ document.addEventListener("click",e=>{
  if(!b||e.target!==b||!b.isContentEditable||!u?.dataset.bd||e.clientY<=u.getBoundingClientRect().bottom)return;
  paragrafoDepois(u);
 });
+/* lista de desafios: quadrados que recebem o sinal de cumprido */
+const checkLi=n=>(n?.nodeType===3?n.parentElement:n)?.closest?.("#body ul[data-check] li")||null;
+function toggleChecks(){
+ const list=selBlocks(), junta=(de,para)=>{while(de.firstChild)para.append(de.firstChild)};
+ let last=null;
+ if(list.every(x=>x.matches("ul[data-check]"))){
+  for(const ul of list){for(const li of [...ul.children]){const p=document.createElement("p");if(li.getAttribute("style"))p.setAttribute("style",li.getAttribute("style"));junta(li,p);ul.before(p);last=p}ul.remove()}
+ }else{
+  const ul=document.createElement("ul");ul.dataset.check="1";list[0].before(ul);
+  for(const el of list){
+   if(/^(UL|OL)$/.test(el.nodeName))junta(el,ul);
+   else{const li=document.createElement("li");if(el.getAttribute("style"))li.setAttribute("style",el.getAttribute("style"));junta(el,li);if(!li.firstChild)li.append(document.createElement("br"));ul.append(li)}
+   el.remove();
+  }
+  last=ul.lastElementChild;
+ }
+ if(last)caretEnd(last);
+ syncBody();updateBar();
+}
+/* toque no quadrado marca ou desmarca, sem chamar o teclado */
+function marcar(e,x){
+ const li=checkLi(e.target);
+ if(!li||!$("#body").isContentEditable||x-li.getBoundingClientRect().left>34)return;
+ e.preventDefault();
+ li.toggleAttribute("data-ok");syncBody();
+}
+let toqueY=0;
+document.addEventListener("touchstart",e=>{toqueY=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",e=>{const t=e.changedTouches[0];if(Math.abs(t.clientY-toqueY)<10)marcar(e,t.clientX)},{passive:false});
+document.addEventListener("mousedown",e=>{if(e.button===0)marcar(e,e.clientX)});
+/* Enter num desafio cumprido: o novo vem sem marca */
+document.addEventListener("input",e=>{
+ if(e.inputType!=="insertParagraph")return;
+ const li=checkLi(getSelection().anchorNode), ant=li?.previousElementSibling;
+ if(!li||!ant)return;
+ const alvo=!ant.textContent.trim()&&li.textContent.trim()?ant:li;
+ alvo.removeAttribute("data-ok");syncBody();
+});
+/* imagens: tocar seleciona; dá para redimensionar, alinhar, mover e remover */
+let foto=null;
+const imgui=document.createElement("div");imgui.id="imgui";imgui.hidden=true;
+imgui.innerHTML=`<div class="quadro"><i class="alca" title="Arraste para redimensionar"></i></div><div class="linha-destino" hidden></div>
+<div class="barra" role="toolbar" aria-label="Ajustar imagem">
+<div><button data-f="w" data-v="-10" aria-label="Diminuir">−</button><output></output><button data-f="w" data-v="10" aria-label="Aumentar">+</button></div>
+<div><button data-f="al" data-v="left" title="Imagem à esquerda, texto ao lado">◧</button><button data-f="al" data-v="center" title="Centralizar">▣</button><button data-f="al" data-v="right" title="Imagem à direita, texto ao lado">◨</button></div>
+<div><button data-f="mv" data-v="-1" aria-label="Mover para cima">↑</button><button data-f="mv" data-v="1" aria-label="Mover para baixo">↓</button><button data-f="del">Remover</button><button data-f="ok">Pronto</button></div></div>`;
+document.body.append(imgui);
+const quadro=imgui.querySelector(".quadro"), destino=imgui.querySelector(".linha-destino");
+const larguraDe=()=>Math.round(foto.getBoundingClientRect().width/foto.parentElement.clientWidth*100);
+function aplicar(el){el.style.width=el.dataset.w?el.dataset.w+"%":""}
+function largura(v){foto.dataset.w=Math.max(15,Math.min(100,Math.round(v)));aplicar(foto);posicionar()}
+function posicionar(){
+ if(!foto)return;
+ if(!foto.isConnected)return soltar();
+ const r=foto.getBoundingClientRect(), v=$("#scroll").getBoundingClientRect();
+ Object.assign(quadro.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",clipPath:`inset(${Math.max(0,v.top-r.top)-14}px -20px ${Math.max(0,r.bottom-v.bottom)-14}px -20px)`});
+ quadro.dataset.al=foto.dataset.al||"";
+ imgui.querySelector("output").textContent=larguraDe()+"%";
+ imgui.querySelectorAll("[data-f=al]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===foto.dataset.al));
+}
+function escolher(el){foto=el;document.activeElement?.blur();getSelection().removeAllRanges();imgui.hidden=false;posicionar()}
+function soltar(){foto=null;imgui.hidden=true;destino.hidden=true}
+/* o bloco (parágrafo) da imagem, sempre filho direto do texto */
+function blocoDaFoto(){
+ const b=$("#body");let el=foto;while(el.parentNode!==b)el=el.parentNode;
+ if(el===foto){el=document.createElement("p");foto.before(el);el.append(foto)}
+ return el;
+}
+const soFoto=p=>p.querySelectorAll("img").length===1&&!p.textContent.trim();
+function levar(antes){
+ const b=$("#body"), velho=blocoDaFoto();
+ if(antes===velho&&soFoto(velho))return;
+ let p=velho;
+ if(!soFoto(velho)){const pai=foto.parentElement;p=document.createElement("p");p.append(foto);if(!pai.textContent.trim()&&!pai.querySelector("img,br"))pai.remove()}
+ b.insertBefore(p,antes);
+ if(!p.nextElementSibling){const n=document.createElement("p");n.innerHTML="<br>";p.after(n)}
+}
+function guardar(){syncBody();posicionar()}
+imgui.addEventListener("click",e=>{
+ const x=e.target.closest("[data-f]");if(!x||!foto)return;
+ const f=x.dataset.f, v=x.dataset.v;
+ if(f==="ok")return soltar();
+ if(f==="w")largura(larguraDe()+ +v);
+ if(f==="al"){foto.dataset.al=v;if(v!=="center"&&larguraDe()>60)largura(45)}
+ if(f==="mv"){
+  const p=blocoDaFoto(), viz=+v<0?p.previousElementSibling:p.nextElementSibling;
+  if(!viz)return;
+  levar(+v<0?viz:viz.nextElementSibling);foto.scrollIntoView({block:"nearest"});
+ }
+ if(f==="del"){
+  const el=foto, p=blocoDaFoto(), id=el.dataset.img, nota=cur;
+  return dialog("Remover a imagem?","<p>Ela sai desta nota.</p>","Remover",()=>{
+   if(cur!==nota||!el.isConnected)return;
+   const vazio=soFoto(p);el.remove();if(vazio)p.remove();soltar();syncBody();renderList();
+   if(![...notes.values()].some(n=>String(n.html).includes(`data-img="${id}"`)))delImg(id);
+  },true);
+ }
+ guardar();
+});
+/* arrastar: o canto redimensiona, o meio move */
+let gesto=null;
+quadro.addEventListener("pointerdown",e=>{
+ if(!foto)return;e.preventDefault();quadro.setPointerCapture(e.pointerId);
+ gesto={alca:e.target.classList.contains("alca"),x:e.clientX,y:e.clientY,moveu:false,antes:null};
+});
+quadro.addEventListener("pointermove",e=>{
+ if(!gesto||!foto)return;
+ const r=foto.getBoundingClientRect(), total=foto.parentElement.clientWidth, al=foto.dataset.al;
+ if(gesto.alca){
+  const px=al==="right"?r.right-e.clientX:al==="center"?2*(e.clientX-r.left-r.width/2):e.clientX-r.left;
+  return largura(px/total*100);
+ }
+ if(!gesto.moveu&&Math.hypot(e.clientX-gesto.x,e.clientY-gesto.y)<8)return;
+ gesto.moveu=true;
+ const sc=$("#scroll"), v=sc.getBoundingClientRect();
+ if(e.clientY<v.top+50)sc.scrollTop-=14;else if(e.clientY>v.bottom-50)sc.scrollTop+=14;
+ const b=$("#body"), blocos=[...b.children];
+ gesto.antes=blocos.find(x=>{const q=(x.querySelector("img")||x).getBoundingClientRect();return e.clientY<q.top+q.height/2})||null;
+ const ref=gesto.antes?(gesto.antes.querySelector("img")||gesto.antes).getBoundingClientRect().top:(blocos.at(-1).querySelector("img")||blocos.at(-1)).getBoundingClientRect().bottom, q=b.getBoundingClientRect();
+ destino.hidden=false;Object.assign(destino.style,{left:q.left+"px",width:q.width+"px",top:ref-2+"px"});
+ posicionar();
+});
+quadro.addEventListener("pointerup",e=>{
+ const g=gesto;gesto=null;destino.hidden=true;if(!g||!foto)return;
+ if(g.moveu){
+  levar(g.antes);
+  const q=$("#body").getBoundingClientRect(), k=(e.clientX-q.left)/q.width;
+  if(larguraDe()<=70)foto.dataset.al=k<.34?"left":k>.66?"right":"center";
+ }
+ if(g.alca||g.moveu)guardar();
+});
+quadro.addEventListener("pointercancel",()=>{gesto=null;destino.hidden=true});
+function tocarFoto(e){
+ const el=e.target.closest?.("#body img[data-img]");
+ if(!el||!$("#body").isContentEditable)return;
+ e.preventDefault();escolher(el);
+}
+document.addEventListener("touchend",e=>{if(Math.abs(e.changedTouches[0].clientY-toqueY)<10)tocarFoto(e)},{passive:false});
+document.addEventListener("mousedown",e=>{if(e.button===0)tocarFoto(e)});
+document.addEventListener("pointerdown",e=>{if(foto&&e.target!==foto&&!e.target.closest("#imgui,#ov"))soltar()},true);
+document.addEventListener("scroll",posicionar,true);addEventListener("resize",posicionar);
 const isBlock=n=>/^(P|DIV|H2|H3|BLOCKQUOTE|UL|OL)$/.test(n.nodeName);
 function caretEnd(el){const s=getSelection();s.selectAllChildren(el);s.collapseToEnd();savedRange=s.getRangeAt(0).cloneRange()}
 /* garante que cada linha seja um bloco, para receber estilo e borda */
@@ -902,7 +1068,8 @@ function delImg(id){imgCache.delete(id);if(col)imgCol().doc(id).delete().catch((
 const imgIds=h=>[...String(h||"").matchAll(/data-img="([a-z0-9]+)"/g)].map(m=>m[1]).filter(okId);
 function hydrate(){
  document.querySelectorAll("#body img[data-img]").forEach(async el=>{
-  el.alt="Imagem";
+  el.alt="Imagem";el.draggable=false;aplicar(el);
+  el.addEventListener("load",posicionar,{once:true});
   try{const src=await getImg(el.dataset.img);if(src)el.src=src;else el.alt="Imagem indisponível"}catch(e){el.alt="Imagem indisponível"}
  });
 }
@@ -910,13 +1077,19 @@ async function shrink(file){
  const url=URL.createObjectURL(file);
  try{
   const im=new Image();im.src=url;await im.decode();
-  let side=1200, q=.82, out;
+  /* o app instalado guarda no aparelho e aceita fotos bem maiores que a versão do Claude */
+  const lim=window.claude?{side:1600,max:190000}:{side:2600,max:3500000};
+  if(file.type==="image/jpeg"&&Math.max(im.width,im.height)<=lim.side&&file.size*1.37<=lim.max){
+   const original=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(file)});
+   if(okImg(original))return original;
+  }
+  let side=lim.side, q=.92, out;
   do{
    const k=Math.min(1,side/Math.max(im.width,im.height)), c=document.createElement("canvas");
    c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
    const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
    out=c.toDataURL("image/jpeg",q);side*=.82;q=Math.max(.6,q-.06);
-  }while(out.length>190000);
+  }while(out.length>lim.max);
   return out;
  }finally{URL.revokeObjectURL(url)}
 }
