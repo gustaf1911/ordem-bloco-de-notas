@@ -1,6 +1,0 @@
-/* guarda o app no aparelho para abrir sem internet */
-const V="ordem-notas-16644790";
-const F=["./", "bodoni-moda-latin-400-normal.woff2", "bodoni-moda-latin-700-normal.woff2", "bricolage-grotesque-latin-600-normal.woff2", "bricolage-grotesque-latin-700-normal.woff2", "cinzel-latin-400-normal.woff2", "cinzel-latin-700-normal.woff2", "cormorant-garamond-latin-400-normal.woff2", "cormorant-garamond-latin-700-normal.woff2", "figtree-latin-400-normal.woff2", "figtree-latin-500-normal.woff2", "figtree-latin-600-normal.woff2", "fontes.css", "icone-v2-192.png", "icone-v2-512.png", "index.html", "manifest.webmanifest", "montserrat-latin-400-normal.woff2", "montserrat-latin-700-normal.woff2", "purify.min.js", "source-serif-4-latin-400-normal.woff2", "source-serif-4-latin-600-normal.woff2", "source-serif-4-latin-700-normal.woff2"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("ordem-notas-")&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{if(e.request.method==="GET")e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
