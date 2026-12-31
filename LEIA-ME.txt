@@ -17,7 +17,12 @@ SUAS NOTAS
 - Neste app as notas ficam guardadas somente no aparelho. Não há sincronização entre celular e PC.
 - Limpar os dados do navegador ou desinstalar o app pode apagar as notas. Faça backup: menu > Exportar.
 - Para trazer as notas da versão feita no Claude: lá, menu > Exportar; aqui, menu > Importar.
-  Depois, confira as notas privadas: o PIN não vai no backup, e o app pede um novo.
+  As notas privadas vão criptografadas no backup: abra-as com a mesma senha longa.
+
+NOTAS PRIVADAS
+- O texto e as imagens são criptografados (AES-256). O título, as pastas e as etiquetas NÃO.
+- Se você esquecer a senha longa, as notas privadas se perdem. Não existe recuperação.
+- Apague backups antigos: neles as notas privadas estão legíveis.
 
 ATUALIZAR
 Envie os arquivos novos por cima dos antigos. Depois feche o app por completo e abra duas vezes.
