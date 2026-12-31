@@ -1,0 +1,34 @@
+ORDĒM - Bloco de notas
+
+COLOCAR NO GITHUB (pode ser pelo celular)
+1. Extraia o ZIP.
+2. Em github.com, crie um repositório NOVO e público (ex.: ordem-notas).
+   Não use o repositório de outro app, para não substituir os arquivos dele.
+3. No repositório: "Add file" > "Upload files". Selecione TODOS os arquivos extraídos. Toque em "Commit changes".
+4. Settings > Pages > Source: "Deploy from a branch" > Branch: main, pasta / (root) > Save.
+5. Espere alguns minutos. O endereço aparece na mesma tela:
+   https://SEU-USUARIO.github.io/ordem-notas/
+
+INSTALAR NO CELULAR
+Android (Chrome): abra o endereço > menu (três pontos) > "Instalar app" ou "Adicionar à tela inicial".
+iPhone (Safari): abra o endereço > Compartilhar > "Adicionar à Tela de Início".
+
+SUAS NOTAS
+- Neste app as notas ficam guardadas somente no aparelho. Não há sincronização entre celular e PC.
+- Limpar os dados do navegador ou desinstalar o app pode apagar as notas. Faça backup: menu > Exportar.
+- Para trazer as notas da versão feita no Claude: lá, menu > Exportar; aqui, menu > Importar.
+  As notas privadas vão criptografadas no backup: abra-as com a mesma senha longa.
+
+NOTAS PRIVADAS
+- O texto e as imagens são criptografados (AES-256). O título, as pastas e as etiquetas NÃO.
+- Se você esquecer a senha longa, as notas privadas se perdem. Não existe recuperação.
+- Apague backups antigos: neles as notas privadas estão legíveis.
+
+ATUALIZAR
+Envie os arquivos novos por cima dos antigos. Depois feche o app por completo e abra duas vezes.
+
+TROCAR O ÍCONE DE QUEM JÁ INSTALOU
+1. No app, faça o backup: menu > Exportar.
+2. Envie os arquivos novos ao GitHub e espere alguns minutos.
+3. Remova o app do celular, SEM apagar os dados do site.
+4. Abra o endereço no Chrome, atualize a página e instale de novo.
