@@ -1,5 +1,5 @@
 /* guarda o app no aparelho para abrir sem internet */
-const V="ordem-notas-f52907b2";
+const V="ordem-notas-c9ffb876";
 const F=["./", "bodoni-moda-latin-400-normal.woff2", "bodoni-moda-latin-700-normal.woff2", "bricolage-grotesque-latin-600-normal.woff2", "bricolage-grotesque-latin-700-normal.woff2", "cinzel-latin-400-normal.woff2", "cinzel-latin-700-normal.woff2", "cormorant-garamond-latin-400-normal.woff2", "cormorant-garamond-latin-700-normal.woff2", "figtree-latin-400-normal.woff2", "figtree-latin-500-normal.woff2", "figtree-latin-600-normal.woff2", "fontes.css", "gelasio-latin-400-normal.woff2", "gelasio-latin-700-normal.woff2", "icone-v5-192.png", "icone-v5-512.png", "index.html", "manifest.webmanifest", "montserrat-latin-400-normal.woff2", "montserrat-latin-700-normal.woff2", "purify.min.js", "source-serif-4-latin-400-normal.woff2", "source-serif-4-latin-600-normal.woff2", "source-serif-4-latin-700-normal.woff2", "tinos-latin-400-normal.woff2", "tinos-latin-700-normal.woff2"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("ordem-notas-")&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

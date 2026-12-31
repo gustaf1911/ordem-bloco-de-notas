@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icone-v5-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bloco de notas">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}#rail::after{content:"versão 30/12 21:51";display:block;text-align:center;font-size:11px;opacity:.55;padding:18px 0 4px}</style>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}#rail::after{content:"versão 30/12 22:22";display:block;text-align:center;font-size:11px;opacity:.55;padding:18px 0 4px}</style>
 <title>Bloco de notas</title>
 <link rel="stylesheet" href="fontes.css">
 <style>
@@ -243,7 +243,8 @@ claude-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr
 #lista button[aria-selected="true"]::after{content:"✓"}
 select{cursor:pointer}
 select:focus,select:focus-visible{outline:1px solid var(--mute);outline-offset:1px}
-#sort{font-size:13px;padding:4px 6px;border-radius:9px;width:auto;flex:0 0 auto}
+#sort{font-size:13px;padding:0 6px;height:28px;box-sizing:border-box;border-radius:9px;width:auto;flex:0 0 auto}
+#app #dir{width:28px;height:28px;min-width:0;min-height:0;padding:0;box-sizing:border-box;border-radius:9px;font-size:13px;line-height:1;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
 :is(#body,#body2,.copia){display:flow-root}:is(#body,#body2,.copia) ul,:is(#body,#body2,.copia) ol{display:flow-root}
 :is(#body,#body2,.copia) img[data-img]{cursor:pointer;-webkit-user-drag:none}
 :is(#body,#body2,.copia) img[data-al="left"]{float:left;margin:4px 14px 8px 0}
